@@ -5,6 +5,9 @@ import CreatePost from "./features/posts/pages/CreatePost";
 import EditPost from "./features/posts/pages/EditPost";
 import PostDetail from "./features/posts/pages/PostDetail";
 
+import Login from "./features/auth/pages/Login";
+import Signup from "./features/auth/pages/Signup";
+
 import "./App.css";
 
 export default function App() {
@@ -25,6 +28,14 @@ export default function App() {
 
               <Link to="/posts/create" className="btn-create">
                 ✍️ New Post
+              </Link>
+
+              <Link to="/login" className="btn-login">
+                Login
+              </Link>
+
+              <Link to="/signup" className="btn-signup">
+                Sign Up
               </Link>
             </nav>
           </div>
@@ -47,6 +58,10 @@ export default function App() {
 
             {/* Edit Post */}
             <Route path="/posts/edit/:id" element={<EditPost />} />
+
+            <Route path="/login" element={<Login />} />
+
+            <Route path="/signup" element={<Signup />} />
 
             {/* 404 */}
             <Route

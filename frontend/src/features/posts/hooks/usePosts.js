@@ -1,6 +1,10 @@
-
-import { useState, useEffect } from 'react';
-import { getPosts, createPost, updatePost, deletePost } from '../../../shared/utils/api';
+import { useState } from "react";
+import {
+  getPosts,
+  createPost,
+  updatePost,
+  deletePost,
+} from "../../../shared/utils/api";
 
 export const usePosts = (initialFilters = {}) => {
   const [posts, setPosts] = useState([]);
@@ -11,21 +15,23 @@ export const usePosts = (initialFilters = {}) => {
   const fetchPosts = async (filterParams = initialFilters) => {
     setLoading(true);
     setError(null);
-    
+
     try {
       const response = await getPosts(filterParams);
-      
+
       if (response.success) {
         setPosts(response.data);
+
         if (response.pagination) {
           setPagination(response.pagination);
         }
       } else {
-        setError('Failed to fetch posts');
+        setError("Failed to fetch posts");
       }
     } catch (err) {
       setError(err.message);
-      console.error('Error fetching posts:', err);
+
+      console.error("Error fetching posts:", err);
     } finally {
       setLoading(false);
     }
@@ -33,12 +39,13 @@ export const usePosts = (initialFilters = {}) => {
 
   const addPost = async (postData) => {
     setError(null);
-    
+
     try {
       const response = await createPost(postData);
-      
+
       if (response.success) {
         setPosts([response.data, ...posts]);
+
         return response.data;
       }
     } catch (err) {
@@ -49,14 +56,15 @@ export const usePosts = (initialFilters = {}) => {
 
   const editPost = async (postId, updateData) => {
     setError(null);
-    
+
     try {
       const response = await updatePost(postId, updateData);
-      
+
       if (response.success) {
-        setPosts(posts.map(post =>
-          post._id === postId ? response.data : post
-        ));
+        setPosts(
+          posts.map((post) => (post._id === postId ? response.data : post)),
+        );
+
         return response.data;
       }
     } catch (err) {
@@ -67,12 +75,13 @@ export const usePosts = (initialFilters = {}) => {
 
   const removePost = async (postId) => {
     setError(null);
-    
+
     try {
       const response = await deletePost(postId);
-      
+
       if (response.success) {
-        setPosts(posts.filter(post => post._id !== postId));
+        setPosts(posts.filter((post) => post._id !== postId));
+
         return true;
       }
     } catch (err) {
@@ -80,10 +89,6 @@ export const usePosts = (initialFilters = {}) => {
       throw err;
     }
   };
-
-  useEffect(() => {
-    fetchPosts();
-  }, []);
 
   return {
     posts,
@@ -93,6 +98,6 @@ export const usePosts = (initialFilters = {}) => {
     fetchPosts,
     addPost,
     editPost,
-    removePost
+    removePost,
   };
 };
