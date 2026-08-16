@@ -8,6 +8,7 @@ import PostDetail from "./features/posts/pages/PostDetail";
 import Login from "./features/auth/pages/Login";
 import Signup from "./features/auth/pages/Signup";
 
+import FileManager from "./features/files/pages/FileManager";
 import "./App.css";
 
 export default function App() {
@@ -63,6 +64,7 @@ export default function App() {
 
             <Route path="/signup" element={<Signup />} />
 
+            <Route path="/files" element={<FileManager />} />
             {/* 404 */}
             <Route
               path="*"

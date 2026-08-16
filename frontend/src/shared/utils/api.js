@@ -242,3 +242,46 @@ export const getMyFavourites = async (token) => {
 
   return data;
 };
+// ================================
+// FILES
+// ================================
+
+export const uploadFiles = async (files, token) => {
+  const formData = new FormData();
+
+  files.forEach((file) => {
+    formData.append("files", file);
+  });
+
+  const response = await fetch(`${API_URL}/files/upload`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    body: formData,
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "File upload failed");
+  }
+
+  return data;
+};
+
+export const getMyFiles = async (token) => {
+  const response = await fetch(`${API_URL}/files/my`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to fetch files");
+  }
+
+  return data;
+};

@@ -6,12 +6,14 @@ import categoryRoutes from "./features/categories/categoryRoutes.js";
 import commentRoutes from "./features/comments/commentRoutes.js";
 import authRoutes from "./features/auth/authRoutes.js";
 import favouriteRoutes from "./features/favourites/favouriteRoutes.js";
+import fileRoutes from "./features/files/fileRoutes.js";
 
 const app = express();
 
 // Middleware
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
+app.use("/uploads", express.static("uploads"));
 
 app.use(
   cors({
@@ -34,6 +36,7 @@ app.use("/api/categories", categoryRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/favourites", favouriteRoutes);
+app.use("/api/files", fileRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {
