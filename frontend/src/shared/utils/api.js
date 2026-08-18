@@ -14,7 +14,10 @@ export const getPosts = async (filterParams = {}) => {
     }
   });
 
-  const url = `${API_URL}/posts?${queryParams.toString()}`;
+  const queryString = queryParams.toString();
+  const url = queryString
+    ? `${API_URL}/posts?${queryString}`
+    : `${API_URL}/posts`;
 
   const response = await fetch(url);
   const data = await response.json();
@@ -79,6 +82,19 @@ export const deletePost = async (postId) => {
   return data;
 };
 
+// GET SINGLE POST
+export const getPostById = async (postId) => {
+  const response = await fetch(`${API_URL}/posts/${postId}`);
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to fetch post");
+  }
+
+  return data;
+};
+
 // ================================
 // AUTHENTICATION
 // ================================
@@ -138,6 +154,7 @@ export const getCurrentUser = async (token) => {
 
   return data;
 };
+
 // ================================
 // AUTHORS
 // ================================
@@ -165,21 +182,6 @@ export const getCategories = async () => {
 
   if (!response.ok) {
     throw new Error(data.message || "Failed to fetch categories");
-  }
-
-  return data;
-};
-// ================================
-// GET SINGLE POST
-// ================================
-
-export const getPostById = async (postId) => {
-  const response = await fetch(`${API_URL}/posts/${postId}`);
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.message || "Failed to fetch post");
   }
 
   return data;
@@ -242,36 +244,60 @@ export const getMyFavourites = async (token) => {
 
   return data;
 };
+
 // ================================
-// FILES
+// FILES / MEDIA
 // ================================
 
-export const uploadFiles = async (files, token) => {
-  const formData = new FormData();
+// UPLOAD SINGLE FILE
+export const uploadFile = async (file, token) => {
+  if (!file) {
+    throw new Error("No file provided");
+  }
 
-  files.forEach((file) => {
-    formData.append("files", file);
-  });
+  const url =
+    `${API_URL}/files/upload` + `?filename=${encodeURIComponent(file.name)}`;
 
-  const response = await fetch(`${API_URL}/files/upload`, {
+  const response = await fetch(url, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
+      "Content-Type": file.type || "application/octet-stream",
     },
-    body: formData,
+    body: file,
   });
 
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data.message || "File upload failed");
+    throw new Error(data.message || "Failed to upload file");
   }
 
   return data;
 };
 
+// UPLOAD MULTIPLE FILES
+export const uploadFiles = async (files, token) => {
+  if (!files || files.length === 0) {
+    throw new Error("No files provided");
+  }
+
+  const fileArray = Array.from(files);
+
+  const uploadedFiles = [];
+
+  for (const file of fileArray) {
+    const result = await uploadFile(file, token);
+    uploadedFiles.push(result);
+  }
+
+  return uploadedFiles;
+};
+
+// GET MY FILES
 export const getMyFiles = async (token) => {
   const response = await fetch(`${API_URL}/files/my`, {
+    method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -281,6 +307,24 @@ export const getMyFiles = async (token) => {
 
   if (!response.ok) {
     throw new Error(data.message || "Failed to fetch files");
+  }
+
+  return data;
+};
+
+// DELETE FILE
+export const deleteFile = async (fileId, token) => {
+  const response = await fetch(`${API_URL}/files/${fileId}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to remove file");
   }
 
   return data;

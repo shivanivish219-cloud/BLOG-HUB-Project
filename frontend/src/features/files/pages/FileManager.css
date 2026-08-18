@@ -1,71 +1,426 @@
+/* ========================================
+   FILE MANAGER
+======================================== */
+
 .file-manager {
-  padding: 30px;
+  width: 100%;
   max-width: 1200px;
-  margin: auto;
+  margin: 0 auto;
+  padding: 30px;
+  box-sizing: border-box;
 }
 
-.file-manager h1 {
+/* ========================================
+   HEADER
+======================================== */
+
+.file-manager-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   margin-bottom: 25px;
 }
+
+.file-manager-header h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+}
+
+.file-manager-header p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+/* ========================================
+   REFRESH BUTTON
+======================================== */
+
+.refresh-btn {
+  border: none;
+  background: #f1f1f1;
+  color: #333;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.refresh-btn:hover {
+  background: #e3e3e3;
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   UPLOAD BOX
+======================================== */
 
 .upload-box {
   padding: 25px;
   border: 2px dashed #ccc;
   border-radius: 12px;
-  margin-bottom: 30px;
+  margin-bottom: 35px;
   text-align: center;
+  background: #fafafa;
+  transition: 0.2s ease;
 }
 
-.upload-box button {
-  margin-top: 15px;
-  padding: 10px 20px;
+.upload-box:hover {
+  border-color: #999;
+  background: #f8f8f8;
+}
+
+.upload-box input[type="file"] {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   SELECTED FILES
+======================================== */
+
+.selected-files {
+  margin-top: 20px;
+  padding: 15px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.selected-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.selected-header strong {
+  font-size: 14px;
+}
+
+.selected-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.selected-file {
+  padding: 8px 10px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+/* ========================================
+   CLEAR BUTTON
+======================================== */
+
+.clear-btn {
   border: none;
+  background: #ffe5e5;
+  color: #d60000;
+  padding: 7px 12px;
   border-radius: 6px;
   cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s ease;
 }
+
+.clear-btn:hover {
+  background: #ffd0d0;
+}
+
+.clear-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   UPLOAD BUTTON
+======================================== */
+
+.upload-btn {
+  margin-top: 18px;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 7px;
+  background: #111;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.upload-btn:hover {
+  background: #333;
+}
+
+.upload-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   FILE SECTION
+======================================== */
+
+.files-section {
+  width: 100%;
+}
+
+.files-section h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+}
+
+/* ========================================
+   FILE GRID
+======================================== */
 
 .files-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(220px, 1fr)
+  );
   gap: 20px;
 }
 
+/* ========================================
+   FILE CARD
+======================================== */
+
 .file-card {
+  overflow: hidden;
   border: 1px solid #ddd;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 15px;
   background: white;
+  box-sizing: border-box;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
+
+.file-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* ========================================
+   PREVIEW CONTAINER
+======================================== */
+
+.preview-container {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f5f5f5;
+}
+
+/* ========================================
+   IMAGE PREVIEW
+======================================== */
 
 .file-preview {
   width: 100%;
   height: 160px;
   object-fit: cover;
+  display: block;
+}
+
+.file-preview,
+.file-video {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
   border-radius: 8px;
 }
 
+/* ========================================
+   PDF PREVIEW
+======================================== */
+
 .pdf-preview,
 .file-icon {
+  width: 100%;
   height: 160px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
+  gap: 8px;
   font-size: 35px;
   background: #f5f5f5;
   border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.pdf-preview strong {
+  font-size: 14px;
+  color: #555;
+}
+
+/* ========================================
+   FILE INFO
+======================================== */
+
+.file-info {
+  min-width: 0;
 }
 
 .file-name {
   margin: 12px 0;
+  font-size: 14px;
+  font-weight: 500;
   word-break: break-word;
+  overflow-wrap: anywhere;
 }
+
+/* ========================================
+   FILE ACTIONS
+======================================== */
 
 .file-actions {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.file-actions a {
+.file-actions a,
+.file-actions button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 13px;
   text-decoration: none;
   cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Preview */
+
+.preview-btn {
+  background: #f1f1f1;
+  color: #333;
+}
+
+.preview-btn:hover {
+  background: #e2e2e2;
+}
+
+/* Download */
+
+.download-btn {
+  background: #111;
+  color: white;
+}
+
+.download-btn:hover {
+  background: #333;
+}
+
+/* Delete */
+
+.delete-btn {
+  border: none;
+  background: #ffe5e5;
+  color: #d60000;
+}
+
+.delete-btn:hover {
+  background: #ffd0d0;
+}
+
+.delete-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.empty-state {
+  padding: 50px 20px;
+  text-align: center;
+  border: 1px dashed #ccc;
+  border-radius: 12px;
+  background: #fafafa;
+}
+
+.empty-icon {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+.empty-state h3 {
+  margin: 5px 0 8px;
+  font-size: 18px;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 700px) {
+  .file-manager {
+    padding: 20px 15px;
+  }
+
+  .file-manager-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .file-manager-header h1 {
+    font-size: 25px;
+  }
+
+  .refresh-btn {
+    width: 100%;
+  }
+
+  .upload-box {
+    padding: 18px;
+  }
+
+  .selected-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .clear-btn {
+    width: 100%;
+  }
+
+  .upload-btn {
+    width: 100%;
+  }
+
+  .files-grid {
+    grid-template-columns: 1fr;
+  }
 }

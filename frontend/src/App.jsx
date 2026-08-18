@@ -9,19 +9,26 @@ import Login from "./features/auth/pages/Login";
 import Signup from "./features/auth/pages/Signup";
 
 import FileManager from "./features/files/pages/FileManager";
+
+import Home from "./features/files/pages/Home/Home";
 import "./App.css";
 
 export default function App() {
   return (
     <Router>
       <div className="app">
-        {/* Header / Navigation */}
+        {/* =========================================
+            HEADER / NAVIGATION
+        ========================================== */}
+
         <header className="app-header">
           <div className="header-container">
+            {/* LOGO */}
             <Link to="/" className="logo">
               🎯 BlogHub CMS
             </Link>
 
+            {/* NAVIGATION */}
             <nav className="nav-menu">
               <Link to="/">Home</Link>
 
@@ -29,6 +36,10 @@ export default function App() {
 
               <Link to="/posts/create" className="btn-create">
                 ✍️ New Post
+              </Link>
+
+              <Link to="/files" className="btn-upload">
+                📁 Files
               </Link>
 
               <Link to="/login" className="btn-login">
@@ -42,40 +53,87 @@ export default function App() {
           </div>
         </header>
 
-        {/* Main Content */}
+        {/* =========================================
+            MAIN CONTENT
+        ========================================== */}
+
         <main className="app-main">
           <Routes>
-            {/* Homepage */}
-            <Route path="/" element={<AllPosts />} />
+            {/* =====================================
+                HOME
+            ====================================== */}
 
-            {/* All Posts */}
+            <Route path="/" element={<Home />} />
+
+            {/* =====================================
+                POSTS
+            ====================================== */}
+
             <Route path="/posts" element={<AllPosts />} />
 
-            {/* Create Post */}
+            {/* =====================================
+                CREATE POST
+            ====================================== */}
+
             <Route path="/posts/create" element={<CreatePost />} />
 
-            {/* Post Detail */}
+            {/* =====================================
+                POST DETAIL
+            ====================================== */}
+
             <Route path="/posts/:id" element={<PostDetail />} />
 
-            {/* Edit Post */}
+            {/* =====================================
+                EDIT POST
+            ====================================== */}
+
             <Route path="/posts/edit/:id" element={<EditPost />} />
+
+            {/* =====================================
+                AUTH
+            ====================================== */}
 
             <Route path="/login" element={<Login />} />
 
             <Route path="/signup" element={<Signup />} />
 
+            {/* =====================================
+                FILE MANAGER
+            ====================================== */}
+
             <Route path="/files" element={<FileManager />} />
-            {/* 404 */}
+            {/* =====================================
+                404
+            ====================================== */}
+
             <Route
               path="*"
               element={
                 <div
                   style={{
                     textAlign: "center",
-                    padding: "40px",
+                    padding: "60px 20px",
                   }}
                 >
-                  <h2>404 - Page Not Found</h2>
+                  <h1
+                    style={{
+                      fontSize: "60px",
+                      margin: "0 0 10px",
+                    }}
+                  >
+                    404
+                  </h1>
+
+                  <h2>Page Not Found</h2>
+
+                  <p
+                    style={{
+                      color: "#777",
+                      marginBottom: "25px",
+                    }}
+                  >
+                    The page you're looking for doesn't exist.
+                  </p>
 
                   <Link to="/" className="btn">
                     ← Go Home
@@ -86,9 +144,12 @@ export default function App() {
           </Routes>
         </main>
 
-        {/* Footer */}
+        {/* =========================================
+            FOOTER
+        ========================================== */}
+
         <footer className="app-footer">
-          <p>&copy; 2024 BlogHub CMS. All rights reserved.</p>
+          <p>&copy; 2026 BlogHub CMS. All rights reserved.</p>
         </footer>
       </div>
     </Router>

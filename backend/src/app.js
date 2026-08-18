@@ -7,6 +7,7 @@ import commentRoutes from "./features/comments/commentRoutes.js";
 import authRoutes from "./features/auth/authRoutes.js";
 import favouriteRoutes from "./features/favourites/favouriteRoutes.js";
 import fileRoutes from "./features/files/fileRoutes.js";
+import path from "path";
 
 const app = express();
 
@@ -37,6 +38,8 @@ app.use("/api/comments", commentRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/favourites", favouriteRoutes);
 app.use("/api/files", fileRoutes);
+
+app.use("/uploads", express.static(path.resolve(process.cwd(), "uploads")));
 
 // Health check
 app.get("/api/health", (req, res) => {
