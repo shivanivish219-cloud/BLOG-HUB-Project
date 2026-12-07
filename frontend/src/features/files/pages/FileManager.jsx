@@ -15,10 +15,6 @@ export default function FileManager() {
 
   const token = localStorage.getItem("token");
 
-  // ================================
-  // LOAD FILES
-  // ================================
-
   const loadFiles = async () => {
     if (!token) return;
 
@@ -65,10 +61,6 @@ export default function FileManager() {
     setSelectedFiles(files);
   };
 
-  // ================================
-  // CLEAR SELECTED FILES
-  // ================================
-
   const handleClearSelection = () => {
     setSelectedFiles([]);
 
@@ -76,10 +68,6 @@ export default function FileManager() {
       fileInputRef.current.value = "";
     }
   };
-
-  // ================================
-  // UPLOAD
-  // ================================
 
   const handleUpload = async () => {
     if (selectedFiles.length === 0) {

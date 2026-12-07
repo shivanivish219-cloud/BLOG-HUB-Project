@@ -11,6 +11,7 @@ import Signup from "./features/auth/pages/Signup";
 import FileManager from "./features/files/pages/FileManager";
 
 import Home from "./features/files/pages/Home/Home";
+import HLSPlayer from "./features/files/components/HLSPlayer";
 import "./App.css";
 
 export default function App() {
@@ -105,7 +106,7 @@ export default function App() {
             {/* =====================================
                 404
             ====================================== */}
-
+            <Route path="/hls-test" element={<HLSPlayer />} />
             <Route
               path="*"
               element={
