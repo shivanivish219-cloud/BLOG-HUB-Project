@@ -1,7 +1,10 @@
 import { useEffect, useRef } from "react";
 import Hls from "hls.js";
 
-const HLS_URL = "http://localhost:5000/hls/playlist.m3u8";
+const API_ORIGIN = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+).replace(/\/api\/?$/, "");
+const HLS_URL = `${API_ORIGIN}/hls/playlist.m3u8`;
 
 export default function HLSPlayer() {
   const videoRef = useRef(null);

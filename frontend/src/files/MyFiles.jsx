@@ -6,9 +6,9 @@ import { deleteFile, getMyFiles, uploadFile } from "../../shared/utils/api";
 
 import "./MyFiles.css";
 
-const API_ORIGIN = import.meta.env.VITE_API_URL
-  ? import.meta.env.VITE_API_URL.replace(/\/api\/?$/, "")
-  : "http://localhost:5000";
+const API_ORIGIN = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+).replace(/\/api\/?$/, "");
 
 const formatSize = (bytes) => {
   if (!bytes) {

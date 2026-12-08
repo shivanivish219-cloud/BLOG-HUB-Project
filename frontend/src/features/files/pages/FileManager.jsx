@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { uploadFiles, getMyFiles, deleteFile } from "../../../shared/utils/api";
 import "./FileManager.css";
 
-const API_URL = "http://localhost:5000";
+const API_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+).replace(/\/api\/?$/, "");
 
 export default function FileManager() {
   const [selectedFiles, setSelectedFiles] = useState([]);
